@@ -25,7 +25,7 @@ CURL_BIN := /usr/bin/env PATH="$$PATH":/usr/bin:/usr/local/bin curl
 
 KSU_GITHUB_VERSION := $(shell $(CURL_BIN) -sI "https://api.github.com/repos/$(REPO_OWNER)/$(REPO_NAME)/commits?sha=$(REPO_BRANCH)&per_page=1" | grep -i "link:" | sed -n 's/.*page=\([0-9]*\)>; rel="last".*/\1/p')
 
-KSU_LOCAL_VERSION := 2501
+KSU_LOCAL_VERSION := 2599
 # ksu_version: major * 10000 + git version + 200 for historical reasons
 $(eval KSU_VERSION := $(shell expr 10000 + $(KSU_LOCAL_VERSION) + 200))
 $(info -- KernelSU-Next version: $(KSU_VERSION))
